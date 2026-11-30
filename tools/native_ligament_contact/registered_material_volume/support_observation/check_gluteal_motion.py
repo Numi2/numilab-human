@@ -42,15 +42,8 @@ class Material:
         return self.gather(dp)
 
 
-def run(path,assets,case,out,scale=1.0):
-    p=dict(np.load(path/'parents.npz'))
-    r=json.loads((path/'reference-tangent.json').read_bytes())
-    mu,bulk=np.array(r['material_parameters_Pa'])*scale
-    g=sparse.load_npz(path/'gradient.npz')
-    material=Material(g,p['volume'],mu,bulk)
-    K=reference_stiffness(g,p['volume'],mu,bulk)
-    H,_=compliance(assets,p)
-    fat=3*len(p['fat'])
+def muscle_equilibrium(material, H, K, fat):
+    """Return the nonlinear interior solve with its shared muscle compliance factor."""
     chol=cho_factor(np.eye(H.shape[1])+H.T@K[fat:,fat:]@H)
     def stretch(u0):
         y=np.zeros(H.shape[1]);iterations=[]
@@ -71,6 +64,19 @@ def run(path,assets,case,out,scale=1.0):
             y+=dy
         else:raise ValueError('Interior residual failed')
         return u,st,iterations
+    return stretch
+
+
+def run(path,assets,case,out,scale=1.0):
+    p=dict(np.load(path/'parents.npz'))
+    r=json.loads((path/'reference-tangent.json').read_bytes())
+    mu,bulk=np.array(r['material_parameters_Pa'])*scale
+    g=sparse.load_npz(path/'gradient.npz')
+    material=Material(g,p['volume'],mu,bulk)
+    K=reference_stiffness(g,p['volume'],mu,bulk)
+    H,_=compliance(assets,p)
+    fat=3*len(p['fat'])
+    stretch = muscle_equilibrium(material, H, K, fat)
     points=p['reference']
     rng=np.random.default_rng(78)
     test=rng.standard_normal(len(points)*3)
@@ -81,7 +87,9 @@ def run(path,assets,case,out,scale=1.0):
     reference_error=float(np.linalg.norm(action-K@test)/np.linalg.norm(action))
     require(reference_error<1e-8,'Constitutive reference tangent mismatch')
     # The physiology and rigid components both come from the same accepted frame.
-    rec=case/'native-traces/accepted-geometry/step-1.receipt.json'
+    argv=json.loads((case/'launch.json').read_bytes())['argv']
+    steps=int(argv[argv.index('--muscle-step-count')+1])
+    rec=case/'native-traces/accepted-geometry'/f'step-{steps}.receipt.json'
     a=json.loads(rec.read_bytes())
     pose={k['body_index']:k for k in a['accepted_body_poses']}
     initial={k['body_index']:k for k in a['initial_anatomical_registration']['body_poses']}
@@ -102,7 +110,7 @@ def run(path,assets,case,out,scale=1.0):
     observed=np.vstack((to_ref(current)-reference,dm)).ravel()
     u0=np.zeros_like(observed);u0[:fat]=np.tile(p['bed_normal']*1e-4,len(reference))
     samples={}
-    for name,base_u in [('recorded_first_step',observed),('virtual_compression_0p1_mm',u0)]:
+    for name,base_u in [('recorded_first_step' if steps==1 else f'recorded_step_{steps}',observed),('virtual_compression_0p1_mm',u0)]:
         u,st,it=stretch(base_u)
         eps=1e-7
         fd=(material.state(u+eps*test)[3]-material.state(u-eps*test)[3])/(2*eps)
@@ -118,7 +126,7 @@ def run(path,assets,case,out,scale=1.0):
             computed_fat_energy_gradient_N=f[:len(reference)].sum(0).tolist(),directional_tangent_error=err)
     out.write_text(json.dumps(dict(source_reference_gradient_error=reference_error,
         endpoint=digest(rec),skin=digest(accepted_file),material=r['material'],
-        adipose_modulus_multiplier=scale,observations=samples,scope='Offline evaluation on actual accepted geometry and a virtual indentation. Native trajectory did not receive these forces.'),
+        adipose_modulus_multiplier=scale,observations=samples,scope='Independent nonlinear source evaluation on accepted geometry and a virtual indentation. Consult the launch for the native force owner.'),
         indent=2,allow_nan=False)+'\n')
     print({k:(v['min_J'],v['max_J'],v['computed_fat_energy_gradient_N']) for k,v in samples.items()})
 if __name__=='__main__':

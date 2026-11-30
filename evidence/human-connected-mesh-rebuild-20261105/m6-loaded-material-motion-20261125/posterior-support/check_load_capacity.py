@@ -28,7 +28,12 @@ def traction_bound(volume, gradients, fat_parents, shear, bulk, stretch, determi
     # singular value for every orientation and every F in the declared envelope.
     stress = shear * high + max(abs(bulk * np.log(j_min) - shear),
                                  abs(bulk * np.log(j_max) - shear)) / low
+    # F and F^-T share their singular vector bases. Bound the deviatoric
+    # difference before adding the volumetric term to retain its cancellation.
+    spectral = shear * max(abs(low - 1 / low), abs(high - 1 / high))
+    spectral += bulk * max(abs(np.log(j_min)), abs(np.log(j_max))) / low
     return {"effective_reference_area_m2": area, "piola_stress_upper_bound_Pa": float(stress),
+            "spectral_force_upper_bound_N": area * float(spectral),
             "total_force_upper_bound_N": area * float(stress)}
 
 

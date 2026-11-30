@@ -7,12 +7,6 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from inspect_shoulder_source import nearest
-from numilab_human.capsular_material_registration import (
-    emitted_body_vertices, material_bank, read_material_banks,
-)
-from pose_glutes import parts
-
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -39,6 +33,11 @@ def relative_transforms(poses):
 
 
 def confirm_sources(old, current, manifest):
+    from numilab_human.capsular_material_registration import (
+        emitted_body_vertices, material_bank, read_material_banks,
+    )
+    from pose_glutes import parts
+
     sources = [Path(a[a.index('--soft-tissue-payload') + 1]) for a in (old, current)]
     require(digest(sources[0]) == manifest['source'], 'Wrong source for the material atlas')
     for sid in (29, 30):
@@ -102,6 +101,8 @@ def load_compliance(assets, manifest, bindings):
 
 
 def bind(case, prior_config, prior_pose, assets, columns, library):
+    from inspect_shoulder_source import nearest
+
     live = read(case / 'launch.json')
     cap_file = case / 'native-traces/accepted-geometry/step-1.receipt.json'
     cap = read(cap_file)
