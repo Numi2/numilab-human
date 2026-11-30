@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -14,8 +15,16 @@ from measure_registered_overlap_mass import overlap_mass
 def signed_volume(points, faces):
     if not len(faces):
         return 0.0
-    t = points[faces] - points[0]
-    return np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2])).sum() / 6
+    # Boolean output can reorder faces and rotate the starting corner. Anchor
+    # the sum geometrically so these equivalent representations replay exactly.
+    order = np.lexsort(points.T[::-1])
+    rank = np.empty_like(order)
+    rank[order] = np.arange(len(order))
+    start = np.argmin(rank[faces], axis=1)
+    corners = np.take_along_axis(faces, (start[:, None] + np.arange(3)) % 3, axis=1)
+    t = points[corners] - points[order[0]]
+    terms = np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2]))
+    return math.fsum(terms) / 6
 
 
 def patch_boundary(cells):
@@ -40,7 +49,11 @@ def oriented_solid_faces(points, faces):
     return faces if signed_volume(points, faces) > 0 else faces[:, ::-1].copy()
 
 
-def audit(run, output, cortical_bank=None):
+def audit(run, output, cortical_bank=None, *, prepare_clearance_m=None):
+    if prepare_clearance_m is not None and (
+        cortical_bank is None or not np.isfinite(prepare_clearance_m) or prepare_clearance_m <= 0
+    ):
+        raise ValueError("Preparing a cavity requires one cortical bank and a positive clearance")
     cfg = json.loads((run / "launch.json").read_bytes())
     env = cfg["environment"]
     pre = "NUMI_HUMAN_PHYSICAL_SKIN_REGISTERED_VOLUME_PREFLIGHT_"
@@ -52,7 +65,7 @@ def audit(run, output, cortical_bank=None):
     if set(np.unique(lab)) != {15, 16} or not np.array_equal(raw[:, 4], lab):
         raise ValueError("Unmatched source material labels")
     source = Path(cfg["argv"][3])
-    x, poses, cells, tags, _, obs = read_material_capture(
+    x, poses, cells, tags, receipt, obs = read_material_capture(
         run, source, reference, elements, labels, raw[:, :4] - 1, lab
     )
     mass = np.empty(len(raw))
@@ -112,11 +125,49 @@ def audit(run, output, cortical_bank=None):
     output.mkdir(parents=True, exist_ok=True)
     reports = []
     owned = {}
+    cavity_layers = {}
+    if prepare_clearance_m is not None:
+        from form_cortical_material_cavity import guarded_cortex, material_cavity, check_emitted_layers, condition_emitted_faces
+        from embed_cortical_material_cavity import embed_surface, share_interface, verify_interface_faces
+
+        _, accepted_cortex, cortex_faces = solids[0]
+        from scipy.spatial.transform import Rotation
+
+        # read_material_capture already matched the opening node rows to their
+        # pinned source and authenticated the final positions, bone poses and time.
+        opening_path = Path(env["NUMI_HUMAN_CURRENT_MATERIAL_TETGEN_NODE"])
+        opening = np.loadtxt(opening_path, skiprows=1, usecols=(1, 2, 3))
+        opening_poses = json.loads(receipt.read_bytes())["initial_anatomical_registration"]["body_poses"]
+        opening_pose, = [p for p in opening_poses if p["body_index"] == body]
+        source_cortex = (Rotation.from_quat(opening_pose["quaternion_xyzw"]).apply(
+            np.unique(source_banks[selected[0]][1], axis=0))
+                         + opening_pose["position_m"])
+        guard, guard_faces = guarded_cortex(source_cortex, cortex_faces, prepare_clearance_m)
     for material in (15, 16):
         rows = np.flatnonzero(tags == material)
         tet = x[cells[rows]]
         low = tet.min(1)
         high = tet.max(1)
+        if prepare_clearance_m is not None:
+            # Include a collar so the guard can never cut the artificial selection boundary.
+            collar = 5 * prepare_clearance_m
+            opening_cells = opening[cells[rows]]
+            local = rows[((opening_cells.min(1) <= guard.max(0) + collar)
+                          & (opening_cells.max(1) >= guard.min(0) - collar)).all(1)]
+            del opening_cells
+            if not len(local):
+                raise ValueError("No material in the selected cortical neighborhood")
+            verts, faces, ancestry, old_faces, volumes = material_cavity(
+                opening, cells[local], source_cortex, guard, guard_faces)
+            parents, w = embed_surface(verts, opening, cells, local)
+            cut_rows, fractions, kg, bary = overlap_mass(
+                opening, cells[local], mass[local], guard, guard_faces, volumes[2])
+            cavity_layers[material] = dict(
+                points=verts, faces=faces, original_boundary=old_faces,
+                source_face=ancestry, cortical_faces=guard_faces, source_cell=parents,
+                node_rows=cells[parents].copy(), weights=w, displaced_cell_rows=local[cut_rows],
+                displaced_fraction=fractions, displaced_kg=kg, displaced_parent_barycentric=bary,
+            )
         for bank, v, f in solids:
             local = rows[((low <= v.max(0)) & (high >= v.min(0))).all(1)]
             if not len(local):
@@ -171,6 +222,29 @@ def audit(run, output, cortical_bank=None):
         "cell_ledger_sha256": digest(dest),
         "regions": reports,
     }
+    if cavity_layers:
+        layers = [cavity_layers[k] for k in (15, 16)]
+        shared = share_interface(opening, [layer["points"] for layer in layers],
+                                 [(layer["node_rows"], layer["weights"]) for layer in layers])
+        flips = {str(k): condition_emitted_faces(layer, opening, x, cortical_poses=(source_cortex, accepted_cortex)) for k, layer in cavity_layers.items()}
+        shared_faces = verify_interface_faces(layers)
+        frames = {}
+        for name, points, bone in (("opening", opening, source_cortex), ("accepted", x, accepted_cortex)):
+            for narrow in (False, True):
+                key = f"{name}_{'float32' if narrow else 'compensated'}"
+                frames[key] = check_emitted_layers(cavity_layers, points, bone, cortex_faces,
+                                                   float32=narrow)
+        if not all(frame["passed"] for frame in frames.values()):
+            rejected = output / f"{prefix}-cavity-rejected.json"
+            rejected.write_text(json.dumps(frames, indent=2) + "\n")
+            raise ValueError(f"Material cavity failed its endpoint geometry check: {rejected}")
+        outputs = {}
+        for material, layer in cavity_layers.items():
+            path = output / f"{prefix}-material-{material}-cavity.npz"
+            np.savez_compressed(path, **layer)
+            outputs[str(material)] = dict(sha256=digest(path), displaced_kg=float(layer["displaced_kg"].sum()))
+        result["prepared_cavity"] = dict(clearance_m=prepare_clearance_m, shared_vertices=shared, shared_triangles=shared_faces,
+                                         layers=outputs, endpoint_geometry=frames, within_facet_flips=flips, mass_reallocated=False)
     if cortical_bank is not None:
         result["cortical_body"] = body
         result["cortical_bank"] = bank_id
@@ -185,8 +259,11 @@ if __name__ == "__main__":
     parser.add_argument("accepted_run", type=Path)
     parser.add_argument("output_directory", type=Path)
     parser.add_argument("--cortical-bank", nargs=2, type=int, metavar=("BODY", "BANK"))
+    parser.add_argument("--prepare-cavity-um", type=float,
+                        help="Prepare a source-bound cavity at opening and check it through the accepted endpoint")
     args = parser.parse_args()
-    result = audit(args.accepted_run.resolve(), args.output_directory.resolve(), args.cortical_bank)
+    result = audit(args.accepted_run.resolve(), args.output_directory.resolve(), args.cortical_bank,
+                   prepare_clearance_m=None if args.prepare_cavity_um is None else 1e-6 * args.prepare_cavity_um)
     print(
         "Registered cortical overlap",
         sum(r["volume_ml"] for r in result["regions"]),

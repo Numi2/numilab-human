@@ -1,0 +1,581 @@
+{
+  "device": "Apple M6 on SSH Numi",
+  "parent_revision": "12f28480c507f6e8d2e0e68525ef701131bd73a3",
+  "physical_volume_integrated": false,
+  "prior_audit": {
+    "sha256": "617f5bf6c58ad5cfd06cd43de814daf4170a08bc007a2df0aae0e7b0e74dc791",
+    "all_wall_pairs_by_role": {
+      "O": [
+        212,
+        212
+      ],
+      "I": [
+        747,
+        747
+      ],
+      "D": [
+        5085,
+        5085
+      ],
+      "C": [
+        524,
+        524
+      ]
+    },
+    "right_ulna_pairs_by_role": {
+      "O": [
+        0,
+        0
+      ],
+      "I": [
+        170,
+        170
+      ],
+      "D": [
+        297,
+        297
+      ],
+      "C": [
+        0,
+        0
+      ]
+    }
+  },
+  "preparation": {
+    "native_launch_sha256": "59a615766cd3121c4151b3a31067453f6126f34b145dafd4f3ce0c895e196c56",
+    "accepted_receipt_sha256": "f49a0239bc01bd69806d2114e0e01501e9b5e1c206925850b95bcc2f65ca6fdf",
+    "physical_nodes_sha256": "e3d1b6fd19b96fa3f387b2764ca344a9a97c819a4216ae406ce27004f6142357",
+    "anatomy_sha256": "2870d52dc6b74e03240b39d3a789bb52157e69d94fafde0a4613ae50dd7edb29",
+    "anatomical_identity_sha256": "660b503e3cdf18f1e265ced5445831943de4be5057153b391fa79d1b77d58605",
+    "mass_allocation_sha256": {
+      "SKIN": "74bea3330478d260f8d16c0a1cf9086b882335d17cd649e7eeb27fd070d1bf1c",
+      "FAT": "04ec68fd498f4f9e2e3217e82d59b9d97e36f65fac2e20f6cdc704e885e9de91"
+    },
+    "cell_ledger_sha256": "f0897694baf80a4b1d59e8c38114900a5be807387f5c1bc213e2add144b36b8c",
+    "regions": [
+      {
+        "bank": 14,
+        "material": 15,
+        "cells": 812,
+        "volume_ml": 0.9346112858599682,
+        "mass_g": 0.8111740033128707
+      },
+      {
+        "bank": 14,
+        "material": 16,
+        "cells": 1968,
+        "volume_ml": 1.6820448275693063,
+        "mass_g": 1.4524510506360317
+      }
+    ],
+    "prepared_cavity": {
+      "clearance_m": 3.2e-05,
+      "shared_vertices": 1256,
+      "shared_triangles": 2135,
+      "layers": {
+        "15": {
+          "sha256": "4eccb0480661a7ce14bee30bdc55b9debf5fc45b966919a83776d708c8953324",
+          "displaced_kg": 0.0008303678711395029
+        },
+        "16": {
+          "sha256": "d20bfb3413155edb361336b8707ed35e970e783112c14549387c96c064973105",
+          "displaced_kg": 0.0014851061830598931
+        }
+      },
+      "endpoint_geometry": {
+        "opening_compensated": {
+          "layers": {
+            "15": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            },
+            "16": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            }
+          },
+          "shared_volume_faces": 0,
+          "passed": true
+        },
+        "opening_float32": {
+          "layers": {
+            "15": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            },
+            "16": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            }
+          },
+          "shared_volume_faces": 0,
+          "passed": true
+        },
+        "accepted_compensated": {
+          "layers": {
+            "15": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            },
+            "16": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            }
+          },
+          "shared_volume_faces": 0,
+          "passed": true
+        },
+        "accepted_float32": {
+          "layers": {
+            "15": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            },
+            "16": {
+              "orientation_failures": 0,
+              "parent_orientation_failures": 0,
+              "self_pairs": 0,
+              "cortex_pairs": 0,
+              "inside_faces": 0
+            }
+          },
+          "shared_volume_faces": 0,
+          "passed": true
+        }
+      },
+      "within_facet_flips": {
+        "15": 2,
+        "16": 1
+      },
+      "mass_reallocated": false
+    },
+    "cortical_body": 42,
+    "cortical_bank": 14
+  },
+  "nearby_bones_ml_before_after": {
+    "opening": {
+      "15:42/14": [
+        0.9359662552287435,
+        0.0
+      ],
+      "15:43/16": [
+        5.884528439870529e-05,
+        5.884528439870529e-05
+      ],
+      "15:48/72": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "15:47/76": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "15:56/80": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "16:41/12": [
+        2.5559610429657587e-07,
+        2.5559610429715085e-07
+      ],
+      "16:42/14": [
+        1.6811705116679383,
+        0.0
+      ],
+      "16:43/16": [
+        0.008662572225499949,
+        0.008662572225499762
+      ],
+      "16:48/72": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "16:47/76": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "16:56/80": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      }
+    },
+    "accepted2": {
+      "15:42/14": [
+        0.9346112858599682,
+        0.0
+      ],
+      "15:43/16": [
+        5.8878875895971585e-05,
+        5.8878875895971585e-05
+      ],
+      "15:48/72": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "15:47/76": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "15:56/80": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "16:41/12": [
+        3.5196628298936275e-06,
+        3.5196628297204884e-06
+      ],
+      "16:42/14": [
+        1.6820448275693063,
+        0.0
+      ],
+      "16:43/16": [
+        0.008665342868295466,
+        0.008665342868295237
+      ],
+      "16:48/72": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "16:47/76": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      },
+      "16:56/80": {
+        "source_closed": false,
+        "triangle_pairs_before_after": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "native_trials": {
+    "control-3": {
+      "launch": "b4422eb8868b62cfc911bcf3a58fb15a205a7eaf282f1ee905a3cd6d7603931e",
+      "binary": "d1b12d1bc5a2534013e2684bed32d2cceaf9e2021e2fd5d010f962fbd560840a",
+      "pose": "a99702b73038b2c9232150f0136e38dd760cc6a143d6bb3d5664dc24faa9cdfa",
+      "exit": 1,
+      "wall_s": 275.75328966695815,
+      "accepted_steps_before_rejection": 2,
+      "latest_exported_physiology_time_s": 1.56250007421e-05,
+      "terminal_failure_object": 13,
+      "completed": false,
+      "last_line_search": {
+        "root": 2,
+        "iteration": 15,
+        "object": 15,
+        "alpha": 2.98023e-08,
+        "full_trial": {
+          "alpha": 1,
+          "valid_tile_min_J": 0.350002,
+          "first_bad_tet": 1295829,
+          "trial_J": 2.53583,
+          "current_J": 2.5,
+          "reason": 4,
+          "invalid_tiles": 2,
+          "tile_witness_tets": [
+            1295829,
+            1297439
+          ],
+          "tile_witnesses_complete": true
+        }
+      },
+      "skeletal_normal_acceleration_m_s2": -9.798274710561895,
+      "accepted_simulated_s": 1.5625000742147677e-05,
+      "accepted_time_per_wall_time": 5.66629713140279e-08
+    },
+    "native-actual-3": {
+      "launch": "87e07309b9345a317d7833e4315ccdcf083ba38a8054fe60987d9024d5119eb9",
+      "binary": "a8f37b8f5798f1f0258e10870a9346952c48b936dbf032b6453cf1567ef6e90f",
+      "pose": "41b4dad299c1e39689950f31a85a6876bc580c574c29178e9f9ec446ba6849b7",
+      "exit": 1,
+      "wall_s": 276.87790874997154,
+      "accepted_steps_before_rejection": 2,
+      "latest_exported_physiology_time_s": 1.56250007421e-05,
+      "terminal_failure_object": 19,
+      "completed": false,
+      "last_line_search": {
+        "root": 2,
+        "iteration": 15,
+        "object": 15,
+        "alpha": 2.38419e-07,
+        "full_trial": {
+          "alpha": 1,
+          "valid_tile_min_J": 0.350001,
+          "first_bad_tet": 1295829,
+          "trial_J": 2.53346,
+          "current_J": 2.5,
+          "reason": 4,
+          "invalid_tiles": 2,
+          "tile_witness_tets": [
+            1295829,
+            1297439
+          ],
+          "tile_witnesses_complete": true
+        }
+      },
+      "skeletal_normal_acceleration_m_s2": -9.798256249403781,
+      "accepted_simulated_s": 1.5625000742147677e-05,
+      "accepted_time_per_wall_time": 5.64328183952642e-08
+    },
+    "native-constrained-force-3": {
+      "launch": "8b2fc0acaf35c1c19f4c989387850b4e4eac7e52cc3783bf4164ae5328b0d1b2",
+      "binary": "01a12e5c623b1dd36b4ec6046814af5eb3d0595d88cfeeabfc431350b642ca60",
+      "pose": "0e7fa1a7aa2a364fbfd4f9c9d857106080cc4560b9587c6e7158d46e8744e06e",
+      "exit": 1,
+      "wall_s": 82.39976949989796,
+      "accepted_steps_before_rejection": 0,
+      "latest_exported_physiology_time_s": 0,
+      "terminal_failure_object": null,
+      "completed": false,
+      "opening_compiler_witness": "material_cell_witness object=BodyParts3D whole-body skin-fat bonded shell cell=1310612 material=16 center=1.09246678034 radius=0.862042976063 nominal=1.09246683121 limits=0.34999999404,2.5 finite=1 bounded=1 nodes=108731,108688,108690,108740"
+    },
+    "native-certified-force-3": {
+      "launch": "a0bfb2ed8413ca67925bd4c168f0413cbb6e1eacb29d3917788644ddf59d1205",
+      "binary": "562162d5ab87cf313bb256aebb22bfbcb3fcb1097a73b472c77e023be513caac",
+      "pose": "76a41f236ba5368e47faf507df1b88e882cd405eea30e3e182f3a1d85cc6ce9d",
+      "exit": 1,
+      "wall_s": 278.20613666670397,
+      "accepted_steps_before_rejection": 2,
+      "latest_exported_physiology_time_s": 1.56250007421e-05,
+      "terminal_failure_object": 2,
+      "completed": false,
+      "last_line_search": {
+        "root": 2,
+        "iteration": 15,
+        "object": 15,
+        "alpha": 4.76837e-07,
+        "full_trial": {
+          "alpha": 1,
+          "valid_tile_min_J": 0.350001,
+          "first_bad_tet": 1295829,
+          "trial_J": 2.53544,
+          "current_J": 2.5,
+          "reason": 4,
+          "invalid_tiles": 2,
+          "tile_witness_tets": [
+            1295829,
+            1297439
+          ],
+          "tile_witnesses_complete": true
+        }
+      },
+      "skeletal_normal_acceleration_m_s2": -9.798080553278185,
+      "accepted_simulated_s": 1.5625000742147677e-05,
+      "accepted_time_per_wall_time": 5.616339355183496e-08
+    }
+  },
+  "existing_routes_upper_bounds": {
+    "SKIN": {
+      "parcels": 847,
+      "carriers": 1542,
+      "verified_source_relative_error": 0.0,
+      "receiver_cells": 21324,
+      "existing_receiver_edges": 62573,
+      "unrouted_prior_replacement_cells": 0,
+      "unrouted_prior_replacement_g": 0.0,
+      "source_g": 0.8303678711395029,
+      "capacity_g": 3.0595995004046426,
+      "upper_bound_ignoring_moments_g": 0.25299425999999997,
+      "minimum_unplaced_g": 0.5773736111395029,
+      "rounding_unit_kg": 1e-11,
+      "scope": "Ceiling every edge capacity; credit existing carrier mass redistribution; no moment constraints; all wholly exterior registered recipients in this radius."
+    },
+    "FAT": {
+      "parcels": 2112,
+      "carriers": 270,
+      "verified_source_relative_error": 0.0,
+      "receiver_cells": 15699,
+      "existing_receiver_edges": 28189,
+      "unrouted_prior_replacement_cells": 4,
+      "unrouted_prior_replacement_g": 4.673418490962772e-07,
+      "source_g": 1.4851061830598928,
+      "capacity_g": 0.6283013968633121,
+      "upper_bound_ignoring_moments_g": 0.09733869999999999,
+      "minimum_unplaced_g": 1.387767015718044,
+      "rounding_unit_kg": 1e-11,
+      "scope": "Ceiling every edge capacity; credit existing carrier mass redistribution; no moment constraints; all wholly exterior registered recipients in this radius."
+    }
+  },
+  "tested_additional_routes": {
+    "SKIN": {
+      "parcels": 847,
+      "carriers": 13,
+      "verified_source_relative_error": 0.0,
+      "receiver_cells": 72893,
+      "eligible_group_receiver_edges": 606,
+      "donor_groups": 13,
+      "source_carriers": 554,
+      "maximum_new_route_distance_m": 0.18444061892920086,
+      "native_transport_radius_m": 0.187444,
+      "unrouted_prior_replacement_cells": 0,
+      "unrouted_prior_replacement_g": 0.0,
+      "source_g": 0.8303678711395029,
+      "capacity_g": 8.428045066087131,
+      "fitted_g": 0.02187752639909108,
+      "unplaced_g": 0.8084903447404118,
+      "max_moment_error_kg_m": 2.2722650023933351e-13,
+      "all_source_rows_conserved": false,
+      "max_capacity_excess_kg": 0.0
+    },
+    "FAT": {
+      "parcels": 2112,
+      "carriers": 13,
+      "verified_source_relative_error": 0.0,
+      "receiver_cells": 36506,
+      "eligible_group_receiver_edges": 859,
+      "donor_groups": 13,
+      "source_carriers": 135,
+      "maximum_new_route_distance_m": 0.18019462333298134,
+      "native_transport_radius_m": 0.187444,
+      "unrouted_prior_replacement_cells": 4,
+      "unrouted_prior_replacement_g": 4.673418490962772e-07,
+      "source_g": 1.4851061830598928,
+      "capacity_g": 3.652080678070437,
+      "fitted_g": 0.010246203739116994,
+      "unplaced_g": 1.474859979320776,
+      "max_moment_error_kg_m": 1.6791257861686552e-12,
+      "all_source_rows_conserved": false,
+      "max_capacity_excess_kg": 1.3234889800848443e-23
+    }
+  },
+  "shared_interface": {
+    "common_source_faces": 2344,
+    "shared_distinct_vertices": 1256,
+    "weight_mismatches": 0,
+    "same_source_identical_triangles": 2135,
+    "dermal_triangles_without_identical_adipose_triangle": 0,
+    "adipose_triangles_without_identical_dermal_triangle": 0
+  },
+  "recovery": {
+    "experiment": {
+      "url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-ulna-physical-registration-20261130",
+      "asset": "ulna-registration-motion.tar.zst",
+      "archive_sha256": "f0ce5db5e8734eb141893eabd13534ee4028efa307bea0cd2f1804dc33ff8b44",
+      "bytes": 492944738,
+      "manifest": "ulna-registration-files.json",
+      "manifest_sha256": "f059b79f4eda3cdf8c2d4081d1894bd60daa7f86fb2b1c3f2bbe716a3c25a8ed",
+      "restored_member_count": 465,
+      "member_bytes": 1244362281,
+      "verification": "Independently downloaded both release assets, extracted to a new directory, compared exact relative file set and SHA-256 of every file. Linked source files are stored by content and the manifest records their link targets."
+    },
+    "final": {
+      "asset": "ulna-registered-boundaries-final.zip",
+      "sha256": "7192699d98744e1f2c6829d65f3615587a30c1db27d1a49355bdefe1e64f6c2e",
+      "downloaded_and_verified_members": 16,
+      "manifest": "ulna-final-manifest.json"
+    }
+  },
+  "storage": {
+    "checked_launch_files": 94,
+    "before_free_bytes": 23082393600,
+    "after_free_bytes": 24076955648,
+    "logical_bytes_retired": 994274480,
+    "retained_because_referenced": [],
+    "exports": [
+      {
+        "member": "native-pair/native-traces/common-field-map-f32.bin",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-deep-port-load-20261130",
+        "sha256": "0d88db155f7dfe9a93030badf6e570f49050164a7d0aa0ae011065aeada7d3da",
+        "bytes": 69593328
+      },
+      {
+        "member": "native-8/native-traces/common-field-map-f32.bin",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-deep-port-load-20261130",
+        "sha256": "0d88db155f7dfe9a93030badf6e570f49050164a7d0aa0ae011065aeada7d3da",
+        "bytes": 69593328
+      },
+      {
+        "member": "native-strong/native-traces/common-field-map-f32.bin",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-deep-port-load-20261130",
+        "sha256": "0d88db155f7dfe9a93030badf6e570f49050164a7d0aa0ae011065aeada7d3da",
+        "bytes": 69593328
+      },
+      {
+        "member": "native-actual-3/native-traces/common-field-map-f32.bin",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-ulna-physical-registration-20261130",
+        "sha256": "0d88db155f7dfe9a93030badf6e570f49050164a7d0aa0ae011065aeada7d3da",
+        "bytes": 69593328
+      },
+      {
+        "member": "native-actual-3/native-traces/resting-human.mrvpack",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-ulna-physical-registration-20261130",
+        "sha256": "339ed0e5938fd7ba0348d2c1ddb2a1d3fa918fe842eb193a7eaae23488c7e6d2",
+        "bytes": 323153920
+      },
+      {
+        "member": "native-certified-force-3/native-traces/common-field-map-f32.bin",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-ulna-physical-registration-20261130",
+        "sha256": "0d88db155f7dfe9a93030badf6e570f49050164a7d0aa0ae011065aeada7d3da",
+        "bytes": 69593328
+      },
+      {
+        "member": "native-certified-force-3/native-traces/resting-human.mrvpack",
+        "archive_url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-ulna-physical-registration-20261130",
+        "sha256": "f8c81de906ad7c668a2894c93149933ba814c1ca10d6a2dd9cfca53afe5a2606",
+        "bytes": 323153920
+      }
+    ]
+  },
+  "verification": {
+    "independent_builds": 2,
+    "byte_identical_outputs": 4,
+    "cavity_tests": 6,
+    "overlap_mass_tests": 3,
+    "installed_launch_pins_after_cleanup": 556
+  }
+}
