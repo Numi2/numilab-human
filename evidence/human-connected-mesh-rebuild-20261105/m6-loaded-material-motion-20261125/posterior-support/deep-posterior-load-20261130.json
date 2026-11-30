@@ -1,0 +1,1132 @@
+{
+  "device": "Apple M6, SSH Numi",
+  "control": {
+    "launch_sha256": "59a615766cd3121c4151b3a31067453f6126f34b145dafd4f3ce0c895e196c56",
+    "executable_sha256": "d1b12d1bc5a2534013e2684bed32d2cceaf9e2021e2fd5d010f962fbd560840a",
+    "receipt_sha256": "f49a0239bc01bd69806d2114e0e01501e9b5e1c206925850b95bcc2f65ca6fdf",
+    "accepted_steps": 2,
+    "time_s": 1.5625000742147677e-05,
+    "end_to_end_wall_s": 233.70272183418274,
+    "end_to_end_factor": 6.685844571906168e-08,
+    "body_time_s": 85.491153,
+    "body_factor": 1.8276745831405123e-07,
+    "last_root_mean_bed_N": 10.99184041143631,
+    "seed_terminal_microstep_impulse_Ns": 5.7454584748484194e-05,
+    "skin_bone_normal_N": 1.437550887993816,
+    "skeletal_mass_kg": 82.71639933710685,
+    "skeletal_normal_acceleration_m_s2": -9.798274710561895,
+    "normal_force_to_balance_given_other_owners_N": 811.9155546615065,
+    "wall_cortex_transverse_by_role": {
+      "O": 212,
+      "I": 747,
+      "D": 5085,
+      "C": 524
+    },
+    "wall_pair_table_sha256": "e5cee2f1346ddc971d93e490bb202927439fde6afe0f40fa64b1a82fdd7aa01d",
+    "accepted_material_quality": {
+      "15": {
+        "cells": 707597,
+        "inverted": 0,
+        "tiny": 0,
+        "low_shape": 5
+      },
+      "16": {
+        "cells": 750180,
+        "inverted": 0,
+        "tiny": 0,
+        "low_shape": 35
+      }
+    },
+    "tested_banks": 185,
+    "port": [
+      {
+        "root": 0,
+        "skeletal_normal_N": 0.0005779228385684732,
+        "return_tissue_normal_N": -0.0005779225931680597,
+        "resultant_closure_N": 2.5730614797428496e-10,
+        "stored_J": 1.4856882391001136e-09,
+        "individual_donor_normal_N": [
+          0.0005241947868222089,
+          -8.756244856200962e-06,
+          6.248429660246518e-05
+        ]
+      },
+      {
+        "root": 1,
+        "skeletal_normal_N": 0.0005691593469702318,
+        "return_tissue_normal_N": -0.0005691595926098226,
+        "resultant_closure_N": 2.477988752770726e-10,
+        "stored_J": 1.486288203622621e-09,
+        "individual_donor_normal_N": [
+          0.0005163617426923628,
+          -9.510934664682362e-06,
+          6.230853894255131e-05
+        ]
+      }
+    ],
+    "force_readout": "d2620cb347ebe8f7a8e8cb5fc03193a159e61743e81f52193ceb8534bbc8a439"
+  },
+  "runs": {
+    "native-pair": {
+      "launch": "abec6256816b6c7ef72643f67632fbc4b3584c5f0764bfe8c162f47276bc78d2",
+      "argv0_sha256": "309a6c53633c1ef2d45df1956fed75ac8c1eb3c360486b6ace35bfde57f99584",
+      "accepted_receipt": "cce9f9364494f7af23a6871d792f6516a2c83131000b20b8a6c1c513f742601b",
+      "accepted_nodes": "8765fa556c4ab6b904aad39996179e21a6a5fa8fd6d6e532a2e951b403e76f8b",
+      "initial_nodes": "6318f863912e9773ecec0b07f435f27fafaeff68586fc289e4504b709c70c13a",
+      "physical_s": 1.5625000742147677e-05,
+      "body_wall_s": 87.25028425,
+      "body_factor": 1.7908251963256698e-07,
+      "wall_s": 235.8790479581803,
+      "wall_factor": 6.624157964601366e-08,
+      "root_assistance": "false",
+      "variable_pleural": "1",
+      "port": [
+        {
+          "root": 0,
+          "skeletal_normal_N": 0.06307642130015044,
+          "return_tissue_normal_N": -0.06307642768130532,
+          "resultant_closure_N": 1.2454756862895095e-08,
+          "stored_J": 1.719708848213486e-06,
+          "individual_donor_normal_N": [
+            0.059081291874322824,
+            0.0018038328468781843,
+            0.0021912965789494285
+          ]
+        },
+        {
+          "root": 1,
+          "skeletal_normal_N": 0.0630672424241338,
+          "return_tissue_normal_N": -0.06306724917491859,
+          "resultant_closure_N": 8.219353558590645e-09,
+          "stored_J": 1.7193112853419734e-06,
+          "individual_donor_normal_N": [
+            0.05907307798961149,
+            0.0018031056587598118,
+            0.002191058775762496
+          ]
+        }
+      ],
+      "force_observer": "2eb74908b7394fa4c9ca9c17ab01a63369571a1e05aa69a627966b517cc63790",
+      "expected_skeletal_increment_N": 0.06250000000000032,
+      "changed_nodes": 493,
+      "source_trial": {
+        "target_N": 0.0625,
+        "maximum_displacement_m": 8.001734560693728e-05,
+        "new_cell_failures": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "added_pairs": 0,
+        "cleared_pairs": 0
+      },
+      "bed_last_root_mean_N": 10.97672405102699,
+      "skin_bone_normal_N": 1.4375508879938161,
+      "skeletal_normal_acceleration_m_s2": -9.797297376433377,
+      "tested_banks": 185,
+      "crossings": {
+        "O": [
+          212,
+          212
+        ],
+        "I": [
+          747,
+          747
+        ],
+        "D": [
+          5085,
+          5085
+        ],
+        "C": [
+          524,
+          524
+        ]
+      },
+      "pairs": "e5cee2f1346ddc971d93e490bb202927439fde6afe0f40fa64b1a82fdd7aa01d",
+      "cell_quality": {
+        "15": {
+          "cells": 707597,
+          "inverted": 0,
+          "tiny": 0,
+          "low_shape": 5
+        },
+        "16": {
+          "cells": 750180,
+          "inverted": 0,
+          "tiny": 0,
+          "low_shape": 35
+        }
+      },
+      "loaded_deformation": {
+        "15": {
+          "invalid_reference_cells": 0,
+          "relative_volume_failures": 0,
+          "principal_stretch_failures": 203,
+          "minimum_stretch": 0.2489462707742549,
+          "maximum_stretch": 4.077231012967664,
+          "worst_stretch_cell": 1440167
+        },
+        "16": {
+          "invalid_reference_cells": 0,
+          "relative_volume_failures": 7,
+          "principal_stretch_failures": 301,
+          "minimum_stretch": 0.031475747712061505,
+          "maximum_stretch": 16.211829975073748,
+          "worst_stretch_cell": 1316607
+        }
+      },
+      "physiology": {
+        "lung_volume_ml": 0,
+        "airflow_ml_s": 0,
+        "alveolar_pa": 0,
+        "pleural_pa": 0,
+        "diaphragm_mm": 0,
+        "rib_mm": 0,
+        "PaO2_mmhg": 0,
+        "PaCO2_mmhg": 0,
+        "SaO2": 0,
+        "lv_mmhg": 0,
+        "rv_mmhg": 0,
+        "aorta_mmhg": 0,
+        "pulmonary_artery_mmhg": 0,
+        "lv_ml": 0,
+        "rv_ml": 0,
+        "blood_ml": 0,
+        "aortic_ejected_ml": 0,
+        "pulmonary_ejected_ml": 0,
+        "right_atrium_ml": 0,
+        "left_atrium_ml": 0,
+        "diaphragm_excitation": 0,
+        "intercostal_excitation": 0
+      },
+      "generalized_load_changes": [
+        {
+          "source_step": 0,
+          "domain": "all generalized FEM loads",
+          "count": 128,
+          "failed": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "max_abs": 0.06542181968688965,
+          "relative_l2": 0.035469120156855924
+        },
+        {
+          "source_step": 1,
+          "domain": "three translational root forces",
+          "count": 3,
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "max_abs": 0.08227455615997314,
+          "relative_l2": 0.05079240439430908
+        }
+      ]
+    },
+    "native-strong": {
+      "launch": "7c3589e1fe00e496539b64fb6cd93300c4a47b404001f9e69f503c4b51b29b50",
+      "argv0_sha256": "04dfd6e7d69b5f685e5cd5fc89b92c99c52b4f359605f9dc94d12b918fed7478",
+      "accepted_receipt": "edb3da05ff21d6612ba3e00a3227b6c0a371edc4b4c03e9fee3843adf708e1f7",
+      "accepted_nodes": "ddb558b6aa14cc854f3b5c146f04dea4f2d9ace51dc55f8974662ca1d9b43790",
+      "initial_nodes": "561b8f75a902e9a76db68d5c870d0f02a4418c535a80ab2b46520d0bb037b75d",
+      "physical_s": 1.5625000742147677e-05,
+      "body_wall_s": 86.458495709,
+      "body_factor": 1.8072256073871492e-07,
+      "wall_s": 233.278598416131,
+      "wall_factor": 6.69800009440867e-08,
+      "root_assistance": "false",
+      "variable_pleural": "1",
+      "port": [
+        {
+          "root": 0,
+          "skeletal_normal_N": 0.2505763303621048,
+          "return_tissue_normal_N": -0.2505764476708071,
+          "resultant_closure_N": 1.186391651884409e-07,
+          "stored_J": 2.7030648197978735e-05,
+          "individual_donor_normal_N": [
+            0.23481204560579755,
+            0.007169963646234389,
+            0.00859432111007283
+          ]
+        },
+        {
+          "root": 1,
+          "skeletal_normal_N": 0.2505632819385061,
+          "return_tissue_normal_N": -0.2505633965746477,
+          "resultant_closure_N": 1.1950896885012205e-07,
+          "stored_J": 2.7028258045902476e-05,
+          "individual_donor_normal_N": [
+            0.23480018576378436,
+            0.007169111549992204,
+            0.00859398462472953
+          ]
+        }
+      ],
+      "force_observer": "37b9a38c2e788d71c1740e15e8e3dcdc95fe60e0805710d3fa9c8d18e47da9f4",
+      "expected_skeletal_increment_N": 0.25,
+      "changed_nodes": 479,
+      "source_trial": {
+        "target_N": 0.25,
+        "maximum_displacement_m": 0.00032071964504305203,
+        "preserved_cells": 1,
+        "preserved_wall_nodes": 14,
+        "new_cell_failures": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_material": {
+          "nonlinear_donor_increment_N": 0.25128641399068125,
+          "linear_donor_increment_N": 0.25000000000000117,
+          "relative_normal_error": 0.005119313735472326,
+          "relative_nodal_error": 0.007107052293205972,
+          "introduced_cell_failures": 0,
+          "min_J": 0.9571878656840838,
+          "max_J": 1.0105720098141922,
+          "min_stretch": 0.7553121193115419,
+          "max_stretch": 1.2982705562123362,
+          "muscle_residual": 9.030841018280159e-16,
+          "adipose_stored_energy_J": 1.4476949351007483e-05
+        },
+        "added_pairs": 0,
+        "cleared_pairs": 0
+      },
+      "bed_last_root_mean_N": 10.9441788968738,
+      "skin_bone_normal_N": 1.4375508893842976,
+      "skeletal_normal_acceleration_m_s2": -9.795256707840478,
+      "tested_banks": 185,
+      "crossings": {
+        "O": [
+          212,
+          212
+        ],
+        "I": [
+          747,
+          747
+        ],
+        "D": [
+          5085,
+          5085
+        ],
+        "C": [
+          524,
+          524
+        ]
+      },
+      "pairs": "e5cee2f1346ddc971d93e490bb202927439fde6afe0f40fa64b1a82fdd7aa01d",
+      "cell_quality": {
+        "15": {
+          "cells": 707597,
+          "inverted": 0,
+          "tiny": 0,
+          "low_shape": 5
+        },
+        "16": {
+          "cells": 750180,
+          "inverted": 0,
+          "tiny": 0,
+          "low_shape": 35
+        }
+      },
+      "loaded_deformation": {
+        "15": {
+          "invalid_reference_cells": 0,
+          "relative_volume_failures": 0,
+          "principal_stretch_failures": 203,
+          "minimum_stretch": 0.24887717038813328,
+          "maximum_stretch": 4.077052962375209,
+          "worst_stretch_cell": 1440167
+        },
+        "16": {
+          "invalid_reference_cells": 0,
+          "relative_volume_failures": 7,
+          "principal_stretch_failures": 301,
+          "minimum_stretch": 0.0314389039352897,
+          "maximum_stretch": 16.206485880052842,
+          "worst_stretch_cell": 1316607
+        }
+      },
+      "physiology": {
+        "lung_volume_ml": 0,
+        "airflow_ml_s": 0,
+        "alveolar_pa": 0,
+        "pleural_pa": 0,
+        "diaphragm_mm": 0,
+        "rib_mm": 0,
+        "PaO2_mmhg": 0,
+        "PaCO2_mmhg": 0,
+        "SaO2": 0,
+        "lv_mmhg": 0,
+        "rv_mmhg": 0,
+        "aorta_mmhg": 0,
+        "pulmonary_artery_mmhg": 0,
+        "lv_ml": 0,
+        "rv_ml": 0,
+        "blood_ml": 0,
+        "aortic_ejected_ml": 0,
+        "pulmonary_ejected_ml": 0,
+        "right_atrium_ml": 0,
+        "left_atrium_ml": 0,
+        "diaphragm_excitation": 0,
+        "intercostal_excitation": 0
+      },
+      "generalized_load_changes": [
+        {
+          "source_step": 0,
+          "domain": "all generalized FEM loads",
+          "count": 128,
+          "failed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "max_abs": 0.2617170810699463,
+          "relative_l2": 0.14184396341862304
+        },
+        {
+          "source_step": 1,
+          "domain": "three translational root forces",
+          "count": 3,
+          "failed": [
+            0,
+            1,
+            2
+          ],
+          "max_abs": 0.24982881546020508,
+          "relative_l2": 0.12180103942168898
+        }
+      ]
+    }
+  },
+  "extended": {
+    "native-8": {
+      "launch": "8d864b9ab6ce7f14a41c9404c8e60343bc8e699fd8940d434d55fd83a1f0a2e6",
+      "receipt": "9d8e4378a9d02a834d86e2dd9a02f8f10f5889f9409c00b4cbb01878744a67f1",
+      "accepted_steps": 2,
+      "matter_status": 10,
+      "reporting_object": 13,
+      "terminal_rejected": true,
+      "physical_accepted_s": 1.5625e-05,
+      "domains": {
+        "root": 2,
+        "environment": 0,
+        "nonvascular_norm": 0.0209362451,
+        "vascular_norm": 4.60670124e-09,
+        "mechanical_threshold": 1.24999997e-05,
+        "vascular_threshold": 9.99999975e-06
+      },
+      "columns": 582,
+      "active_newton": 16,
+      "fgmres_budget_exhausted": 0,
+      "wall_s": 276.0344932922162
+    },
+    "control-3": {
+      "launch": "b4422eb8868b62cfc911bcf3a58fb15a205a7eaf282f1ee905a3cd6d7603931e",
+      "receipt": "d435ace2d66aee79cff2663b9fb4f6e84bc31921130e8983835e890830685707",
+      "accepted_steps": 2,
+      "matter_status": 10,
+      "reporting_object": 13,
+      "terminal_rejected": true,
+      "physical_accepted_s": 1.5625e-05,
+      "domains": {
+        "root": 2,
+        "environment": 0,
+        "nonvascular_norm": 0.0217148755,
+        "vascular_norm": 5.21795904e-08,
+        "mechanical_threshold": 1.24999997e-05,
+        "vascular_threshold": 9.99999975e-06
+      },
+      "columns": 580,
+      "active_newton": 16,
+      "fgmres_budget_exhausted": 0,
+      "wall_s": 275.75328966695815,
+      "root2_last_geometry": {
+        "root": 2,
+        "iteration": 15,
+        "object": 15,
+        "selected_alpha": 2.98023e-08,
+        "trials": [
+          {
+            "alpha": 1,
+            "valid_tile_min_J": 0.350002,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.53583,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 2,
+            "tile_witness_tets": [
+              1295829,
+              1297439
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.5,
+            "valid_tile_min_J": 0.350011,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.51798,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.25,
+            "valid_tile_min_J": 0.350013,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50901,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.125,
+            "valid_tile_min_J": 0.350014,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50451,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.0625,
+            "valid_tile_min_J": 0.350014,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50225,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.03125,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50113,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.015625,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50056,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.0078125,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50028,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.00390625,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50014,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.00195312,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50007,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.000976562,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50004,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.000488281,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50002,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.000244141,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.50001,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 0.00012207,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 6.10352e-05,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 3.05176e-05,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 1.52588e-05,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 7.62939e-06,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 3.8147e-06,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 1.90735e-06,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 9.53674e-07,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 4.76837e-07,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 2.38419e-07,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 1.19209e-07,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 5.96046e-08,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 1295829,
+            "trial_J": 2.5,
+            "current_J": 2.5,
+            "reason": 4,
+            "invalid_tiles": 1,
+            "tile_witness_tets": [
+              1295829
+            ],
+            "tile_witnesses_complete": true
+          },
+          {
+            "alpha": 2.98023e-08,
+            "valid_tile_min_J": 0.350015,
+            "first_bad_tet": 4294967295,
+            "trial_J": 0,
+            "current_J": 0,
+            "reason": 0,
+            "invalid_tiles": 0,
+            "tile_witness_tets": [],
+            "tile_witnesses_complete": true
+          }
+        ]
+      },
+      "root2_final_fractions": [
+        {
+          "iteration": 0,
+          "alpha": 9.53674316e-07,
+          "tissue": 9.53674316e-07
+        },
+        {
+          "iteration": 1,
+          "alpha": 0.5,
+          "tissue": 0.5
+        },
+        {
+          "iteration": 2,
+          "alpha": 0.0625,
+          "tissue": 0.0625
+        },
+        {
+          "iteration": 3,
+          "alpha": 0.03125,
+          "tissue": 0.03125
+        },
+        {
+          "iteration": 4,
+          "alpha": 0.015625,
+          "tissue": 0.015625
+        },
+        {
+          "iteration": 5,
+          "alpha": 0.0078125,
+          "tissue": 0.0078125
+        },
+        {
+          "iteration": 6,
+          "alpha": 0.000244140625,
+          "tissue": 0.000244140625
+        },
+        {
+          "iteration": 7,
+          "alpha": 6.10351562e-05,
+          "tissue": 6.10351562e-05
+        },
+        {
+          "iteration": 8,
+          "alpha": 3.05175781e-05,
+          "tissue": 3.05175781e-05
+        },
+        {
+          "iteration": 9,
+          "alpha": 1.52587891e-05,
+          "tissue": 1.52587891e-05
+        },
+        {
+          "iteration": 10,
+          "alpha": 3.81469727e-06,
+          "tissue": 3.81469727e-06
+        },
+        {
+          "iteration": 11,
+          "alpha": 7.62939453e-06,
+          "tissue": 7.62939453e-06
+        },
+        {
+          "iteration": 12,
+          "alpha": 2.38418579e-07,
+          "tissue": 2.38418579e-07
+        },
+        {
+          "iteration": 13,
+          "alpha": 2.38418579e-07,
+          "tissue": 2.38418579e-07
+        },
+        {
+          "iteration": 14,
+          "alpha": 7.4505806e-09,
+          "tissue": 7.4505806e-09
+        },
+        {
+          "iteration": 15,
+          "alpha": 1.86264515e-09,
+          "tissue": 1.86264515e-09
+        }
+      ]
+    }
+  },
+  "fixed_boundary_upper": {
+    "upper_incremental_normal_N": 7.899961306756647,
+    "upper_history_N": [
+      15.314285356010616,
+      11.52770732610284,
+      9.75564948330415,
+      8.77708729541143,
+      8.383321929941541,
+      8.159994923694114,
+      8.055170372245662,
+      7.980634245091214,
+      7.941282869743563,
+      7.916593412699488,
+      7.907145822920092,
+      7.899961306756647
+    ],
+    "last_relaxation_objective_N": 7.899957896222323,
+    "last_maximum_stretch_excess": 1.1397794491035418,
+    "free_nodes": 493,
+    "cells": 3579,
+    "inequalities": 82560,
+    "maximum_path_bound_m": 0.05714244270376864,
+    "peak_existing_stretch": 2.1036329106519864,
+    "scope": "Necessary upper bound on the linear native port force increment for a fixed skeleton, exterior and perimeter in the specified patch. All displacement components are free in the interior. Omitting nonpenetration and lower stretch enlarges the domain.",
+    "launch_sha256": "59a615766cd3121c4151b3a31067453f6126f34b145dafd4f3ce0c895e196c56",
+    "source_matrix_sha256": "82cbe21f80c361ff3ef1b48a5e24232252bc7863d533fb81754997d8e6ca4163",
+    "radius_m": 0.03
+  },
+  "independent_source_bound": {
+    "maximum_first_piola_Pa": 7790.095965411789,
+    "effective_reference_area_m2": 0.00862735583598679,
+    "absolute_source_resultant_bound_N": 67.20792989009254,
+    "strain_envelope": {
+      "J": [
+        0.4,
+        2.5
+      ],
+      "principal_stretches": [
+        0.6666666666666666,
+        1.5
+      ]
+    },
+    "material_inputs": {
+      "parents.npz": "8c9095e2da842974967484969664cee876588f4a0ef95f9b44ed676574008f8f",
+      "gradient.npz": "5b69484dcc98457a045d2fde077a8c8ba32296cadf7b29c923b8601213f1c2a5",
+      "reference-tangent.json": "2f32cfb864bc12836fc1b7b3d257f0ce6e3e8403c9d333a8f02ffa18e4c68c00"
+    },
+    "scope": "Absolute nonlinear force of this registered adipose material at its deep ports when every source quadrature cell is within the stated envelope. No imposed outer boundary or active-contact assumption."
+  },
+  "control_component": {
+    "component_count": 1,
+    "ledger_sha256": "f0897694baf80a4b1d59e8c38114900a5be807387f5c1bc213e2add144b36b8c",
+    "seed_material_rows": [
+      1292514,
+      1294124
+    ],
+    "same_component": true,
+    "components": [
+      {
+        "cells": 2780,
+        "nodes": 767,
+        "by_material": {
+          "15": {
+            "cells": 812,
+            "inside_mass_g": 0.8111740033128707,
+            "fully_contained": 127
+          },
+          "16": {
+            "cells": 1968,
+            "inside_mass_g": 1.4524510506360317,
+            "fully_contained": 795
+          }
+        }
+      }
+    ],
+    "rows_sha256": "a231035ef09a0937c02b3000fd70d9ee4809d19dcf47a79065329d61d4ef4495"
+  },
+  "rejected_cells": {
+    "parent_launch": "59a615766cd3121c4151b3a31067453f6126f34b145dafd4f3ce0c895e196c56",
+    "rejection_launch": "b4422eb8868b62cfc911bcf3a58fb15a205a7eaf282f1ee905a3cd6d7603931e",
+    "accepted_pose": "e3d1b6fd19b96fa3f387b2764ca344a9a97c819a4216ae406ce27004f6142357",
+    "offset": 3315,
+    "element_count": 1457777,
+    "witnesses": [
+      {
+        "global_index": 1295829,
+        "local_row": 1292514,
+        "source_input_row": 1292576,
+        "material": 16,
+        "nodes": [
+          110376,
+          110297,
+          110380,
+          110328
+        ],
+        "reference_condition": 1159.1944304069787,
+        "distance_to_nearest_gluteal_port_m": 0.1138845248917935,
+        "min_reference_altitude_m": 1.7400199993242485e-06,
+        "nearest_body_origin_index": 43,
+        "nearest_body_origin_name": null,
+        "center_world_m": [
+          -0.2643556371331215,
+          -0.7891179323196411,
+          0.09810907393693924
+        ],
+        "opening": {
+          "J": 1.0838767777789273,
+          "principal_stretches": [
+            1.1025316173984294,
+            1.000521487160984,
+            0.9825675993917218
+          ],
+          "shape": 5.764689503976902e-05
+        },
+        "accepted_step_2": {
+          "J": 2.457923286721454,
+          "principal_stretches": [
+            2.283635972864681,
+            1.0929424491699344,
+            0.9847911896751684
+          ],
+          "shape": 0.0001304629852220986
+        },
+        "accepted_ulnar_overlap_fraction": 1.0,
+        "accepted_fat_mass_inside_ulna_kg": 3.589268907760744e-11
+      },
+      {
+        "global_index": 1297439,
+        "local_row": 1294124,
+        "source_input_row": 1294186,
+        "material": 16,
+        "nodes": [
+          110348,
+          110366,
+          110364,
+          110361
+        ],
+        "reference_condition": 199.77949970024363,
+        "distance_to_nearest_gluteal_port_m": 0.113904125890916,
+        "min_reference_altitude_m": 6.574445453715074e-06,
+        "nearest_body_origin_index": 43,
+        "nearest_body_origin_name": null,
+        "center_world_m": [
+          -0.2642679810523987,
+          -0.7887268513441086,
+          0.09773929417133331
+        ],
+        "opening": {
+          "J": 0.8049464270530254,
+          "principal_stretches": [
+            1.1131986917951393,
+            0.9979923371811499,
+            0.7245478682675308
+          ],
+          "shape": 0.0038586969868459843
+        },
+        "accepted_step_2": {
+          "J": 0.42087700377470655,
+          "principal_stretches": [
+            1.0891123767157376,
+            1.0141110184396878,
+            0.38106319306013636
+          ],
+          "shape": 0.001971719955503912
+        },
+        "accepted_ulnar_overlap_fraction": 1.0,
+        "accepted_fat_mass_inside_ulna_kg": 2.534660818787445e-10
+      }
+    ],
+    "full_trial": {
+      "alpha": 1,
+      "valid_tile_min_J": 0.350002,
+      "first_bad_tet": 1295829,
+      "trial_J": 2.53583,
+      "current_J": 2.5,
+      "reason": 4,
+      "invalid_tiles": 2,
+      "tile_witness_tets": [
+        1295829,
+        1297439
+      ],
+      "tile_witnesses_complete": true
+    },
+    "accepted_ulnar_clip_ledger_sha256": "f0897694baf80a4b1d59e8c38114900a5be807387f5c1bc213e2add144b36b8c"
+  },
+  "source_work_on_native_endpoint": {
+    "source_reference_gradient_error": 1.0772503241354653e-15,
+    "endpoint": "edb3da05ff21d6612ba3e00a3227b6c0a371edc4b4c03e9fee3843adf708e1f7",
+    "skin": "ddb558b6aa14cc854f3b5c146f04dea4f2d9ace51dc55f8974662ca1d9b43790",
+    "material": "3d3a83e9d1803a60b103a45064c4b4020ebc6bfc8ae518acb6e4d3ec0cc8e29f",
+    "adipose_modulus_multiplier": 1.0,
+    "observations": {
+      "recorded_step_2": {
+        "min_J": 0.9572435191413176,
+        "max_J": 1.0105623501284449,
+        "energy_J": 1.4452629012988971e-05,
+        "iterative_residual": [
+          0.015103681092359978,
+          0.00015675700711234518,
+          2.3946859502906527e-08,
+          9.011429818772572e-16
+        ],
+        "force_balance_relative": 2.2386842033849926e-15,
+        "moment_balance_m": 5.925751592129803e-17,
+        "computed_fat_energy_gradient_N": [
+          0.03955587756428539,
+          0.03132288761450001,
+          0.25183144490809545
+        ],
+        "directional_tangent_error": 1.703306211955883e-08
+      },
+      "virtual_compression_0p1_mm": {
+        "min_J": 0.9563081541284791,
+        "max_J": 1.0049641573752774,
+        "energy_J": 3.0452240324362465e-06,
+        "iterative_residual": [
+          0.009283508211643405,
+          6.09320405283645e-05,
+          4.1753732145426185e-09,
+          4.381562362459185e-17
+        ],
+        "force_balance_relative": 6.838580991614592e-16,
+        "moment_balance_m": 2.4784322997098457e-16,
+        "computed_fat_energy_gradient_N": [
+          0.01889392956436266,
+          0.018412455248666425,
+          0.14472609302819375
+        ],
+        "directional_tangent_error": 1.1830351717830717e-08
+      }
+    },
+    "scope": "Independent nonlinear source evaluation on accepted geometry and a virtual indentation. Consult the launch for the native force owner."
+  },
+  "opening_gpu_work_fixture": {
+    "launch": "7c3589e1fe00e496539b64fb6cd93300c4a47b404001f9e69f503c4b51b29b50",
+    "fixture": "d8e047326618d8e4a640e3b83361a7656793871c05019f06086c1b6f76ae1a17",
+    "output": "8328b0bce82da68fbd9e8a6d39fd68f508ed222b2b00c877d52d05bcdf267b26",
+    "shader": "ca27cada2c67f22853959046f6bc1a6f1c01bb3e5a9df543c6482dfe269954c6",
+    "fixture_executable": "96ee59b1d4b942d51da154951fd833319c2cc2031258eae4094fee15161d6047",
+    "input_matrix": "82cbe21f80c361ff3ef1b48a5e24232252bc7863d533fb81754997d8e6ca4163",
+    "normal_donor_N": 0.25085522522739495,
+    "force_closure_N": 3.8821028965553175e-08,
+    "moment_closure_Nm": 5.873001140404744e-10,
+    "max_absolute_force_or_torque_error": 5.436281257376052e-07,
+    "scope": "Installed Metal gluteal kernel and measured opening pose, isolated fixture with every tissue force and donor wrench available. The integrated readout aggregates tissue forces."
+  },
+  "preparation_replay": "561b8f75a902e9a76db68d5c870d0f02a4418c535a80ab2b46520d0bb037b75d",
+  "verification": "16 passed in 0.29s"
+}

@@ -1,5 +1,7 @@
 # Supported Human on SSH Numi, 30 November 2026
 
+[The later native measurements](deep-posterior-load-20261130.md) show that the existing pelvic patch transfers 0.25 N in motion and identify the exact right-ulna component that restricts the third step. That report contains the current restart decision and evidence.
+
 The dense scene is still falling under gravity at the end of its two-step opening test. This session identified a registration defect inside the right forearm and measured how a small physical change in posterior skin affects the bed and skeleton. The installed dense launch remains the reference for developing the load path. The earlier supported comparator ran 60 seconds at 0.10443×, with 11 breaths and 70 cardiac cycles. It omits the dense skin/fat and ligament model. [Measurements and hashes](posterior-load-and-ulna-20261130.json) · [Previous qualification and recovery](session-handoff-20261126.md)
 
 ## What changed
