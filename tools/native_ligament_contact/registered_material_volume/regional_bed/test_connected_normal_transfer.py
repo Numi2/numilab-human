@@ -54,6 +54,33 @@ class ConnectedTissue(unittest.TestCase):
         self.assertAlmostEqual(result["bed_stiffness_N_per_m"], 4 / 3)
         self.assertAlmostEqual(result["work_closure_error_N_per_m"], 0.0)
 
+    def test_compliant_bed_shares_motion_and_closes_work(self):
+        K = sparse.csr_matrix([[5., -5.], [-5., 5.]])
+        bed = sparse.diags([5., 0.]).tocsr()
+        u, result = transfer(K, [1], np.array([[5.]]), [0], bed_tangent=bed)
+        np.testing.assert_allclose(u, [1/3, 2/3])
+        self.assertAlmostEqual(result["bed_stiffness_N_per_m"], 5/3)
+        self.assertAlmostEqual(result["bed_energy_J_per_m2"], 5 / 18)
+        self.assertAlmostEqual(result["work_closure_error_N_per_m"], 0.0)
+        with self.assertRaisesRegex(ValueError, "bed tangent node domain"):
+            transfer(K, [1], np.array([[5.0]]), [1], bed_tangent=bed)
+
+    def test_separated_bed_carries_no_incremental_force(self):
+        K = sparse.csr_matrix([[5.0, -5.0], [-5.0, 5.0]])
+        u, result = transfer(
+            K, [1], np.array([[5.0]]), [], bed_tangent=sparse.csr_matrix(K.shape)
+        )
+        np.testing.assert_allclose(u, [1.0, 1.0])
+        self.assertAlmostEqual(result["bed_stiffness_N_per_m"], 0.0)
+
+    def test_registered_bed_preserves_triangle_coupling(self):
+        K = sparse.csr_matrix([[4.0, -4.0, 0.0], [-4.0, 8.0, -4.0], [0.0, -4.0, 4.0]])
+        B = sparse.csr_matrix([[2.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 0.0]])
+        u, result = transfer(K, [2], np.array([[4.0]]), [0, 1], bed_tangent=B)
+        np.testing.assert_allclose((K + B) @ u, [0.0, 0.0, 4 * (1 - u[2])], atol=1e-12)
+        self.assertAlmostEqual(result["bed_stiffness_N_per_m"], sum(B @ u))
+        self.assertAlmostEqual(result["bed_energy_J_per_m2"], 0.5 * u @ (B @ u))
+
     def test_contact_set_releases_and_recruits(self):
         # A body load on a free rigid coordinate pushes on the near surface only.
         H = sparse.csr_matrix([[2.0, 0.0, -2.0], [0.0, 2.0, -2.0], [-2.0, -2.0, 4.0]])

@@ -1,0 +1,80 @@
+{
+  "native_archive": {
+    "url": "https://github.com/Numi2/workstation-checkpoint-archive/releases/tag/numi-human-posterior-load-20261130",
+    "asset": "registered-tissue-motion.tar.zst",
+    "archive_sha256": "8567cde17d2288e3960f3a1db9eb82ecc207cedba7a286749e58a611492dbfbc",
+    "bytes": 358226313,
+    "manifest": "registered-tissue-files.json",
+    "manifest_sha256": "ad95710c5e84c2a2d1f14101cc0efbe3f10537d86b95c6dbbf9a73f55fce23e8",
+    "restored_member_count": 142,
+    "member_bytes": 951679215,
+    "verification": "Independently downloaded both release assets, extracted to a new directory, compared exact relative file set and SHA-256 of every file. Linked source files are stored by content and the manifest records their link targets."
+  },
+  "historical_captures": {
+    "free_before_bytes": 11106598912,
+    "files": [
+      {
+        "path": "wrist-registered-newton24/native-traces/accepted-geometry/step-2.mrvpack",
+        "source": "https://github.com/Numi2/numilab-human/releases/download/human-historical-support-checkpoints-20261122/registered-wrist-material-32f363f8344f7104.tar.zst",
+        "archive_sha256": "cba3a8132c5483e5226ebc11822aeba9493a4e33d957947bb766b86e61d0655b",
+        "restored_sha256": "1c6239f2882068e159190e92b72e682e92c1dc53907a9afd3d725f7751831142",
+        "logical_bytes": 323153920
+      },
+      {
+        "path": "physical-stops-original-recruitment/native-traces/accepted-geometry/step-2.mrvpack",
+        "source": "https://github.com/Numi2/numilab-human/releases/download/human-historical-support-checkpoints-20261122/m6-skeletal-stop-motion-efe84d2cca43.tar.zst",
+        "archive_sha256": "b73ccf273920d90f309c6cb6a8194ae40f1eadc081d14b1f1e00b1169f9f6e77",
+        "restored_sha256": "a651fed42de4436a5b0615301dad2fc806d69f0b5a5c68de294bcaca88705a48",
+        "logical_bytes": 323153920
+      },
+      {
+        "path": "motion-qualified-traction/native-traces/accepted-geometry/step-2.mrvpack",
+        "source": "https://github.com/Numi2/numilab-human/releases/download/human-historical-support-checkpoints-20261122/connected-tissue-load-ae67bf67e5d6a510.tar.zst",
+        "archive_sha256": "a8c2f029aabd2b5be75a00153e7302b53a7939b4ff93f8d49bdf02c6fa15c19e",
+        "restored_sha256": "9ba9193e1e9e4d138cdb400c8adbbcd633c27e8ae5e22e1b54427c2c95fb51b8",
+        "logical_bytes": 323153920
+      },
+      {
+        "path": "tissue-conservative-motion/native-traces/accepted-geometry/step-2.mrvpack",
+        "source": "https://github.com/Numi2/numilab-human/releases/download/human-historical-support-checkpoints-20261122/connected-dermal-cavity-motion-ae06c1c8ce029ccf.tar.zst",
+        "archive_sha256": "f0afdfb381717b875a0fe36aeda83a66c7d818c1329b58e62c9b7934d133bd0c",
+        "restored_sha256": "80d56554ad7cab5f13493e73da6b2f636a182dd7ff9c798671f3ef8f33089972",
+        "logical_bytes": 323153920
+      }
+    ],
+    "free_after_bytes": 11662626816
+  },
+  "published_profiles": {
+    "published_profiles": 59,
+    "retired_path_mentions": {}
+  },
+  "git_object_cache": {
+    "identical_remote_refs": {
+      "refs/heads/main": "518d6d2124d9a505251b92d6d6edca4a08b8c1c1",
+      "refs/heads/experiment/conditioned-gravity-start-20261126": "322f2b86b9fa216eb369c6861afc2cfb8964b6bf"
+    },
+    "unique_cached_objects": 49813,
+    "remote_tree_objects_or_preserved": 49813,
+    "resident_blobs": 471,
+    "additionally_preserved_objects": 0,
+    "independently_restored_blob_sha256": {
+      "000460c52849b7250ef0ef0f43914ff150daf694": "0f1bb386264ac8c2ad39e603acfc2715e2e430b94a8743034dbffb48e207e1a1",
+      "804a0e8c8462cca66026091b7a6e94cb8fc21ee5": "47248afd089e4cb4f8bda710b3be83ac13701352a70758b934fc663464e8a75b",
+      "fffecd63dde50aeb7d0a2d7ac12e955ebf80d25f": "e00918de7b96d90a6e10f3c59fba254af0c5a4a1403eef361ee8e346c2584d4d"
+    },
+    "evicted_pack_names": [
+      "pack-601b2d417858c416b986438c0da89789f0bb21a0",
+      "pack-9cafffffa3f94840a86e0e70b49b51a16ec0af43"
+    ],
+    "pack_bytes": 7837789901,
+    "free_before_bytes": 11499208704,
+    "verified_git_connectivity": true,
+    "checked_working_tree": true,
+    "free_immediately_before_cache_retirement_bytes": 11494264832,
+    "free_after_cache_retirement_bytes": 19332497408
+  },
+  "launch_checks": {
+    "dense": "Verified 556 native input identities. Physical timestep 7.8125e-06 s.\nPhysical scope from the launch manifest: Full integrated joint-stops release with the original material pose and conservative tissue cavities with authenticated source quadrature. Unmodified constitutive and contact operators, variable pleural pressure, source mass and accepted-state transactions. Variable pleural pressure=1.",
+    "regional": "Verified supported native viewer, current bilateral muscle registration and variable pleural pressure."
+  }
+}

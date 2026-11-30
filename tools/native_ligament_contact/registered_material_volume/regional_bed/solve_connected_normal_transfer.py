@@ -84,10 +84,16 @@ def solve_positive(matrix, rhs, library):
     return result
 
 
-def transfer(stiffness, ports, port_matrix, bed, library=None, springs=None):
+def transfer(
+    stiffness, ports, port_matrix, bed, library=None, springs=None, bed_tangent=None
+):
     n = stiffness.shape[0]
-    ports, bed = np.asarray(ports), np.asarray(bed)
-    if not len(bed) or len(np.unique(ports)) != len(ports) or not len(ports):
+    ports, bed = np.asarray(ports), np.asarray(bed, dtype=int)
+    if (
+        (bed_tangent is None and not len(bed))
+        or len(np.unique(ports)) != len(ports)
+        or not len(ports)
+    ):
         raise ValueError("Missing bed contact or repeated material port")
     graph = stiffness.copy()
     graph.eliminate_zeros()
@@ -97,7 +103,8 @@ def transfer(stiffness, ports, port_matrix, bed, library=None, springs=None):
     springs = np.zeros(n) if springs is None else np.asarray(springs)
     supported = np.isin(part, part[np.union1d(ports, np.flatnonzero(springs))])
     free = supported.copy()
-    free[bed] = False
+    if bed_tangent is None:
+        free[bed] = False
     ii, jj = np.meshgrid(ports, ports, indexing="ij")
     coupling = sparse.coo_matrix(
         (port_matrix.ravel(), (ii.ravel(), jj.ravel())), shape=stiffness.shape
@@ -106,10 +113,17 @@ def transfer(stiffness, ports, port_matrix, bed, library=None, springs=None):
     rhs = springs.copy()
     rhs[ports] += port_matrix @ one
     operator = stiffness + coupling + sparse.diags(springs)
+    if bed_tangent is not None:
+        if bed_tangent.shape != operator.shape or not np.array_equal(
+            np.flatnonzero(bed_tangent.diagonal()), bed
+        ):
+            raise ValueError("Inconsistent bed tangent node domain")
+        operator = operator + bed_tangent
     u = np.zeros(n)
     u[free] = solve_positive(operator[free][:, free], rhs[free], library)
     free_residual = operator @ u - rhs
-    reaction = -free_residual[bed]
+    reaction = -free_residual[bed] if bed_tangent is None else (bed_tangent @ u)[bed]
+    bed_energy = 0.0 if bed_tangent is None else 0.5 * (u[bed] @ reaction)
     donor = port_matrix @ (one - u[ports])
     spring_force = springs * (1 - u)
     total = donor.sum() + spring_force.sum()
@@ -119,7 +133,7 @@ def transfer(stiffness, ports, port_matrix, bed, library=None, springs=None):
     errors = [
         np.max(np.abs(free_residual[free]), initial=0.0),
         abs(reaction.sum() - total),
-        abs(2 * (tissue_energy + port_energy) - total),
+        abs(2 * (tissue_energy + port_energy + bed_energy) - total),
     ]
     if not np.isfinite(u).all() or max(errors) > 1e-6 * scale:
         raise ValueError(f"Uncertified incremental transfer {errors}, scale {scale}")
@@ -138,6 +152,7 @@ def transfer(stiffness, ports, port_matrix, bed, library=None, springs=None):
         work_closure_error_N_per_m=float(errors[2]),
         tissue_energy_J_per_m2=float(tissue_energy),
         port_energy_J_per_m2=float(port_energy),
+        bed_energy_J_per_m2=float(bed_energy),
     )
 
 
@@ -167,7 +182,9 @@ def material_parameters(cfg, verify):
     return params
 
 
-def run(case, output, library=None, proposal=None):
+def run(case, output, library=None, proposal=None, plane_probe=None):
+    if proposal is not None and plane_probe is not None:
+        raise ValueError("The gravity proposal uses a different unilateral contact model")
     if proposal is not None and (
         proposal.suffix != ".npz" or proposal.resolve() == output.resolve()
     ):
@@ -254,7 +271,45 @@ def run(case, output, library=None, proposal=None):
         stiffness += sparse.coo_matrix(
             (local.ravel(), (i.ravel(), j.ravel())), shape=stiffness.shape
         ).tocsr()
-    u_glute, glute = transfer(stiffness, ports, port_matrix, bed, library)
+    bed_tangent = None
+    if plane_probe:
+        from registered_plane_tangent import measure_plane
+
+        stored = Path(env[base + "ELEMENTS"]).with_name("material-walls.npz")
+        with np.load(verify(stored, False)) as walls:
+            exterior = walls["O"]
+        m0 = np.empty(len(raw))
+        for tag, name in ((15, "SKIN"), (16, "FAT")):
+            p = verify(
+                env[
+                    f"NUMI_HUMAN_PHYSICAL_SKIN_REGISTERED_VOLUME_RECORDED_ALLOCATION_{name}_CHILD_MASS_CSV"
+                ]
+            )
+            m0[raw[:, 4] == tag] = np.loadtxt(p, delimiter=",", skiprows=1, usecols=2)
+        mcell = np.r_[m0[keep], cavity["replacement_mass_kg"]]
+        mnode = np.bincount(
+            t.ravel(), weights=np.repeat(mcell / 4, 4), minlength=len(xyz)
+        )
+        installed = next(
+            s for s in log if s.startswith("registered_loaded_material_install=PASS")
+        )
+        width = float(re.search(r" ipc_width_m=(\S+)", installed)[1])
+        dt = float(
+            next(
+                s.split("root_dt_s=")[1].split()[0]
+                for s in log
+                if s.startswith("resting_fem_skin_bed_accepted_root_reaction ")
+            )
+        )
+        offset = float(re.search(r"plane_offset_m=(\S+)", frame)[1])
+        helper, metal = [verify(v, False) for v in plane_probe]
+        bed_tangent, plane_result = measure_plane(
+            helper, metal, ref, xyz, t, exterior, mnode, normal, offset, width, dt
+        )
+        bed = np.flatnonzero(bed_tangent.diagonal())
+    u_glute, glute = transfer(
+        stiffness, ports, port_matrix, bed, library, bed_tangent=bed_tangent
+    )
     print("Gluteal branch", glute["donor_stiffness_N_per_m"], flush=True)
     sys_path = Path(__file__).resolve().parent.parent / "support_observation"
     import sys
@@ -270,7 +325,9 @@ def run(case, output, library=None, proposal=None):
     axial = areas * pressure / closure
     projected = axial * np.where(flags == 3, 1.0, (directions @ normal) ** 2)
     nodal = np.bincount(nodes, weights=projected, minlength=len(xyz))
-    u, report = transfer(stiffness, ports, port_matrix, bed, library, nodal)
+    u, report = transfer(
+        stiffness, ports, port_matrix, bed, library, nodal, bed_tangent
+    )
     report["gluteal_branch_alone"] = glute
     report["skin_to_skeleton_observation_sha256"] = row_hash
     report["row_counts_by_native_flag"] = {
@@ -289,6 +346,12 @@ def run(case, output, library=None, proposal=None):
         response_range=[float(u.min()), float(u.max())],
         scope="Opening material tangent, current gluteal port operator, common donor translation and the terminal positive bed rows held for an incremental calculation. Gravity is constant for this derivative. All observed skin-to-skeleton rows are included. Elastic attachments use their isotropic tangent. Triangle contact uses frozen normals, omitting feature curvature. This describes one normal-translation branch, not whole-body equilibrium.",
     )
+    if plane_probe:
+        report["registered_opening_bed"] = plane_result
+        report["scope"] = ("Opening positions and zero-velocity Metal registered triangle-contact tangent with full "
+                           "off-diagonal and material compliance. Common skeletal donor translation. Gluteal tangent "
+                           "and measured terminal cortical/attachment rows retain the frozen-feature approximation. "
+                           "Result is a directional stiffness in N/m, not a settled force.")
     if proposal is not None:
         from normal_gravity_step import (
             contact_step,
@@ -467,6 +530,8 @@ if __name__ == "__main__":
         type=Path,
         help="prepare a sparse starting-coordinate proposal under the measured gravitational loads",
     )
+    parser.add_argument("--registered-plane-probe", nargs=2, type=Path, metavar=("HELPER", "METALLIB"),
+                        help="use the registered GPU face tangent for the opening zero-velocity bed response")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="numi-static-factor-") as tmp:
         library = Path(tmp) / "normal_transfer.dylib"
@@ -487,6 +552,6 @@ if __name__ == "__main__":
             check=True,
         )
         result = run(
-            args.native_run.resolve(), args.output, library, args.gravity_proposal
+            args.native_run.resolve(), args.output, library, args.gravity_proposal, args.registered_plane_probe
         )
     print(result["bed_stiffness_N_per_m"], "N/m", flush=True)

@@ -1,4 +1,4 @@
-"""Measure registered dermal and adipose mass inside the two pelvic cortical solids."""
+"""Measure registered dermal and adipose mass inside registered cortical solids (the pelvis by default)."""
 
 import argparse
 import json
@@ -36,11 +36,11 @@ def oriented_solid_faces(points, faces):
     if np.any(count != 2) or np.any(
         np.bincount(index, weights=np.sign(edges[:, 1] - edges[:, 0])) != 0
     ):
-        raise ValueError("Pelvic bank is not a closed edge-oriented boundary")
+        raise ValueError("Cortical bank is not a closed edge-oriented boundary")
     return faces if signed_volume(points, faces) > 0 else faces[:, ::-1].copy()
 
 
-def audit(run, output):
+def audit(run, output, cortical_bank=None):
     cfg = json.loads((run / "launch.json").read_bytes())
     env = cfg["environment"]
     pre = "NUMI_HUMAN_PHYSICAL_SKIN_REGISTERED_VOLUME_PREFLIGHT_"
@@ -80,29 +80,35 @@ def audit(run, output):
         raise ValueError("Missing accepted cell mass")
     source_banks = banks(source)
     manifest = source.with_suffix(".manifest.json")
-    pelvis_ids = {
-        a["core_body_index"]
-        for a in json.loads(manifest.read_bytes())["source"]["anchors"]
-        if a["myosim_body"] == "pelvis"
-    }
-    if len(pelvis_ids) != 1:
-        raise ValueError("Pelvic owner is ambiguous")
-    body = pelvis_ids.pop()
+    anchors = json.loads(manifest.read_bytes())["source"]["anchors"]
+    if cortical_bank is None:
+        owners = {row["core_body_index"] for row in anchors if row["myosim_body"] == "pelvis"}
+        if len(owners) != 1:
+            raise ValueError("Pelvic owner is ambiguous")
+        body = owners.pop()
+        selected = [key for key in source_banks if key[0] == body]
+        if len(selected) != 2:
+            raise ValueError("Expected both registered pelvic banks")
+        prefix = "pelvic"
+    else:
+        body, bank_id = cortical_bank
+        if (body, bank_id) not in source_banks:
+            raise ValueError(f"Unknown registered cortical bank {body}/{bank_id}")
+        selected = [(body, bank_id)]
+        prefix = f"cortex-{body}-{bank_id}"
     rot, translation = poses[body]
     solids = []
-    for (donor, bank), (f, vertices, _) in source_banks.items():
-        if donor != body:
-            continue
+    for key in selected:
+        faces, vertices, _ = source_banks[key]
         v, ix = np.unique(vertices, axis=0, return_inverse=True)
         v = rot.apply(v) + translation
-        solids.append((bank, v, oriented_solid_faces(v, ix[f])))
-    if len(solids) != 2:
-        raise ValueError("Expected both registered pelvic banks")
-    _, v0, f0 = solids[0]
-    _, v1, f1 = solids[1]
-    union, face, _ = cgal.mesh_boolean(v0, f0, v1, f1, "intersect")
-    if len(face) and abs(signed_volume(union, face)) > 1e-18:
-        raise ValueError("Pelvic volumes overlap")
+        solids.append((key[1], v, oriented_solid_faces(v, ix[faces])))
+    if len(solids) == 2:
+        _, v0, f0 = solids[0]
+        _, v1, f1 = solids[1]
+        union, face, _ = cgal.mesh_boolean(v0, f0, v1, f1, "intersect")
+        if len(face) and abs(signed_volume(union, face)) > 1e-18:
+            raise ValueError("Pelvic volumes overlap")
     output.mkdir(parents=True, exist_ok=True)
     reports = []
     owned = {}
@@ -153,7 +159,7 @@ def audit(run, output):
                     "mass_g": kg.sum() * 1000,
                 }
             )
-    dest = output / "pelvic-cell-mass.npz"
+    dest = output / f"{prefix}-cell-mass.npz"
     np.savez_compressed(dest, **owned)
     result = {
         "native_launch_sha256": digest(run / "launch.json"),
@@ -165,7 +171,10 @@ def audit(run, output):
         "cell_ledger_sha256": digest(dest),
         "regions": reports,
     }
-    (output / "pelvic-material.json").write_text(
+    if cortical_bank is not None:
+        result["cortical_body"] = body
+        result["cortical_bank"] = bank_id
+    (output / f"{prefix}-material.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"
     )
     return result
@@ -175,10 +184,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("accepted_run", type=Path)
     parser.add_argument("output_directory", type=Path)
+    parser.add_argument("--cortical-bank", nargs=2, type=int, metavar=("BODY", "BANK"))
     args = parser.parse_args()
-    result = audit(args.accepted_run.resolve(), args.output_directory.resolve())
+    result = audit(args.accepted_run.resolve(), args.output_directory.resolve(), args.cortical_bank)
     print(
-        "Pelvic overlap",
+        "Registered cortical overlap",
         sum(r["volume_ml"] for r in result["regions"]),
         "mL,",
         sum(r["mass_g"] for r in result["regions"]),
